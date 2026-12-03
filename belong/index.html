@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Airbnb, Belong anywhere · Workflow</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* Workflow page themed in the spot's world: white like the app, Rausch as the accent, a warm night for the code blocks. */
+:root{--bg:#ffffff;--bg2:#f7f7f7;--card:#ffffff;--line:#ebebeb;--ink:#222222;--soft:#484848;--mute:#717171;--r:#FF385C;--r2:#E61E4D;--night:#161616;--warm:#ffb35c;color-scheme:light}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16.5px/1.65 Geist,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif;margin:0;letter-spacing:-.02em;line-height:1.05;text-wrap:balance}
+p{margin:0 0 14px;color:var(--soft);max-width:66ch}
+strong{color:var(--ink)}
+a{color:var(--r2)}
+.wrap{max-width:860px;margin:0 auto;padding:0 22px}
+header{background:var(--night);color:#fff;padding:64px 0 54px;position:relative;overflow:hidden}
+header::after{content:"";position:absolute;right:-120px;top:-120px;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(255,179,92,.45),rgba(255,179,92,0) 70%)}
+.kicker{font:500 13px/1 "Geist Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--warm)}
+header h1{font-size:clamp(42px,8vw,76px);margin:14px 0 14px;color:#fff}
+header h1 span{color:var(--r)}
+header p{color:#cfcfcf;font-size:18px}
+.kw{display:inline-flex;gap:10px;align-items:center;margin-top:10px;padding:10px 18px;border-radius:999px;background:var(--r);color:#fff;font:600 15px/1 Geist,sans-serif}
+section{padding:46px 0;border-bottom:1px solid var(--line)}
+h2{font-size:clamp(28px,4.6vw,40px);margin-bottom:16px}
+h3{font-size:22px;margin:22px 0 8px}
+.steps{counter-reset:s;list-style:none;padding:0;margin:0}
+.steps>li{counter-increment:s;position:relative;padding:18px 18px 8px 64px;margin:0 0 12px;background:var(--bg2);border-radius:18px}
+.steps>li::before{content:counter(s);position:absolute;left:18px;top:18px;width:32px;height:32px;border-radius:50%;background:var(--r);color:#fff;display:flex;align-items:center;justify-content:center;font:700 15px/1 Geist,sans-serif}
+pre{background:var(--night);color:#f1f1f1;border-radius:16px;padding:18px 20px;overflow:auto;font:400 13.5px/1.6 "Geist Mono",monospace;white-space:pre-wrap;word-break:break-word;position:relative}
+.copy{position:absolute;right:10px;top:10px;border:0;border-radius:999px;padding:6px 12px;background:var(--r);color:#fff;font:600 12px/1 Geist,sans-serif;cursor:pointer}
+code{font-family:"Geist Mono",monospace;font-size:.92em;background:var(--bg2);padding:2px 6px;border-radius:6px}
+table{width:100%;border-collapse:collapse;font-size:15px;margin:8px 0 4px}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 12px/1.2 "Geist Mono",monospace;text-transform:uppercase;letter-spacing:.06em;color:var(--mute)}
+td:first-child{white-space:nowrap;color:var(--mute);font-family:"Geist Mono",monospace;font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.card{background:var(--bg2);border-radius:18px;padding:16px 18px}
+.card h3{margin-top:0;font-size:19px}
+.card p{margin:0;font-size:15px}
+.tag{display:inline-block;margin:0 6px 6px 0;padding:4px 10px;border-radius:999px;border:1.5px solid var(--ink);font:500 13px/1.3 Geist,sans-serif}
+footer{padding:46px 0 70px;text-align:center}
+footer h2{color:var(--r)}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="kicker">The AI Editing Lab · Workflow</div>
+  <h1>Airbnb,<br><span>Belong anywhere.</span></h1>
+  <p>A 45-second spec ad in the style of a big travel-brand spot: real footage, an interface built in code, a voice that never stops and a light that turns on at the right moment. No animation program was opened.</p>
+  <div class="kw">Keyword: BELONG</div>
+</div></header>
+
+<section><div class="wrap">
+  <h2>Real footage, coded interface.</h2>
+  <p>The story: a traveler lands late in a new city, drowns in twelve tabs of the same hotel room, asks for a home the way she'd say it out loud, and a host leaves the light on for her. The five hero shots were generated in Google Flow. Everything else (the search bar, the listing card, the chat, the counter, the logo) is React code rendered with Remotion, so every pixel stays sharp and editable.</p>
+  <p>One project, two formats: <strong>16:9 for LinkedIn</strong> and <strong>4:5 for Instagram</strong>, from the same component.</p>
+</div></section>
+
+<section><div class="wrap">
+  <h2>What Claude needed before the first prompt.</h2>
+  <div class="grid">
+    <div class="card"><h3>A reference ad</h3><p>A travel-brand spot we liked, studied frame by frame at 4 fps: three backgrounds that alternate, tiny text next to giant type, an interface that is always moving.</p></div>
+    <div class="card"><h3>The brand kit</h3><p>Rausch <code>#FF385C</code>, white and a dark night tone. The official logo (Wikimedia, recolored) and DM Sans as the closest free font to Airbnb Cereal.</p></div>
+    <div class="card"><h3>Real photos</h3><p>21 free photos from Pexels (rooms, cabins, doors, a breakfast table), with author and link in a credits file.</p></div>
+    <div class="card"><h3>Hero shots</h3><p>Five 8-second clips from Google Flow: the arrival, the search, the window, the door, the morning.</p></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>Before the prompt.</h2>
+  <h3>Install Claude Code.</h3>
+  <p>Open a terminal and install it from <a href="https://claude.com/claude-code">claude.com/claude-code</a>. Run it inside an empty folder for the project.</p>
+  <h3>Install Node 22+ and FFmpeg.</h3>
+  <p>Remotion needs Node; FFmpeg handles clips, frames and audio. Claude can install both for you if you ask.</p>
+  <h3>A Google Flow account.</h3>
+  <p>The free plan refills every day. One 8-second clip with Omni Flash at 720p cost 24 credits when we made this; Flow shows the exact cost before you generate.</p>
+  <h3>A voice.</h3>
+  <p>We used an ElevenLabs voice (model <code>eleven_v4</code>, stability 0.45, style 0.2, similarity 0.8). Keep your API key on your computer, never inside the project.</p>
+</div></section>
+
+<section><div class="wrap">
+  <h2>One prompt, then the checks.</h2>
+  <p>Paste this into Claude Code with the reference video in the folder:</p>
+<pre><button class="copy">Copy</button>Study reference.mp4 frame by frame at 4 fps and write me a table: backgrounds per shot, type sizes, cut rhythm, camera moves and colors. Then build a 45-second spec ad for Airbnb in that language with Remotion, one component that renders 16:9 (1920x1080) and 4:5 (1080x1350).
+
+Story in 3 lines: a traveler arrives late in a new city; twelve tabs of the same hotel room; on Airbnb she asks for a home the way she'd say it, a host messages her and leaves the light on; she walks in, and it already feels like hers.
+
+Rules:
+- Interface as objects, rebuilt in code: a search bar that types itself, a 3D word wheel (Cabins, Treehouses, Houseboats, A-frames) that works like a picker, a listing card with a swiping gallery and checkmarks, a host chat with a check-in guide, a counter, a mosaic of 9 homes, arches with photos.
+- Brand: Rausch #FF385C, white and a dark tone that alternate by event, never more than half the video on the same light background. Official logo at the start, in the middle and at the end.
+- Hero shots come from the clips in /public/clips; photos from Pexels with a CREDITS file.
+- Text never behind a photo and never outside the frame. Something moves from frame 0, nothing holds more than ~3 s without a new event.
+- Before any render: a strip of stills every 1.5 s in both formats, then a 10-second test.</pre>
+  <h3>The checks we ran every round</h3>
+  <ul>
+    <li>A still strip every 1.5 s with a red safe-margin guide.</li>
+    <li>Every Flow clip checked at 100% before using it.</li>
+    <li>The voice transcribed with Whisper to confirm every word.</li>
+    <li>Each key sound effect measured against the voice in its own window.</li>
+  </ul>
+</div></section>
+
+<section><div class="wrap">
+  <h2>The hero shots, in Flow.</h2>
+  <p>Video, 16:9, Omni Flash, 720p, 8 s, text only. The trick is a <strong>CORE RULE</strong> block for the one thing that cannot fail. This is the window shot, which came out exact on the first try:</p>
+<pre><button class="copy">Copy</button>GLOBAL LOOK: 8 s, horizontal 16:9, one continuous take, no cuts, locked-off tripod shot. Premium modern travel commercial at night, clean crisp digital cinema image, deep blue night sky, light drizzle visible against a street lamp. Photorealistic. CLEAN IMAGE — CORE RULE: no film grain, no scratches, no dust, no vignette, no film frame borders. CAMERA RULES: The camera does not move at all. Real-time speed. Audio: light rain only, no music. LIGHT EVENT — CORE RULE: only ONE window turns on. At 00:03 a single window on the third floor, just right of the frame center, switches on with warm amber lamplight glowing through thin linen curtains. Every other window of the building stays dark for the whole shot. Nothing else changes. SCENE: the facade of an old four-storey European apartment building with tall wooden windows and a small wrought-iron balcony, seen from across a narrow wet cobblestone street, one street lamp at frame-left. CONSTRAINTS: one window only, the camera never moves, no people, no signs, no logos, no text, no captions, no music.</pre>
+  <p><strong>Lesson:</strong> asking for "film grain" or "anamorphic lens flares" made one shot look like old film, with scratches and black borders. Ask for a clean digital image instead.</p>
+  <p><strong>Keep the character consistent:</strong> same wardrobe word for word in every shot (camel wool coat, cream knit scarf, a coral-red suitcase) and never a full face (from behind, profile or 3/4).</p>
+</div></section>
+
+<section><div class="wrap">
+  <h2>Twelve beats, one night.</h2>
+  <table>
+    <tr><th>Time</th><th>On screen</th><th>Voice</th></tr>
+    <tr><td>0–4.8</td><td>"New" → giant "city." whose Rausch dot opens into the arrival shot</td><td>New city, late train, a whole night ahead. Let's find you a place!</td></tr>
+    <tr><td>4.8–7.9</td><td>A messy collage of rooms, bad reviews, "Only 1 room left!", a cursor</td><td>Not twelve tabs of the exact same hotel room.</td></tr>
+    <tr><td>7.9–10.2</td><td>Everything shrinks into grey dots, one turns Rausch</td><td>Something that actually feels like somewhere.</td></tr>
+    <tr><td>10.2–11.8</td><td>The Bélo draws itself</td><td>That's what Airbnb is for.</td></tr>
+    <tr><td>11.8–16.8</td><td>The search bar types; the camera dives into it</td><td>Just say it like you'd say it…</td></tr>
+    <tr><td>16.8–22</td><td>Filters check, the word wheel spins, 9M+ homes</td><td>Cabins, treehouses, houseboats…</td></tr>
+    <tr><td>22–25.9</td><td>Listing card: gallery, amenities, heart, Booked</td><td>There it is! Real plants, a real host… booked!</td></tr>
+    <tr><td>25.9–29.5</td><td>Host chat + check-in guide; the window lights up</td><td>…and she even left the light on.</td></tr>
+    <tr><td>29.5–32</td><td>Through the door into a warm loft</td><td>Walk in. It already feels like yours.</td></tr>
+    <tr><td>32–36.3</td><td>2.5B+ counter, then a mosaic of nine homes</td><td>Two and a half billion arrivals…</td></tr>
+    <tr><td>36.3–39.4</td><td>Three arches: a door, a table, a morning</td><td>A door. A table. A brand-new morning.</td></tr>
+    <tr><td>39.4–43.4</td><td>Logo on Rausch</td><td>Airbnb. Belong anywhere.</td></tr>
+  </table>
+</div></section>
+
+<section><div class="wrap">
+  <h2>Where the taste is.</h2>
+  <div class="grid">
+    <div class="card"><h3>Density, not speed</h3><p>The first version felt flat. The fix was more elements per beat (a collage instead of a grid, a gallery that swipes, checklists that tick), not faster cuts.</p></div>
+    <div class="card"><h3>A voice that never stops</h3><p>55 words over 42 seconds sounded empty. ~110 upbeat words, generated in one take, pauses tightened to 0.4 s, at −14 LUFS.</p></div>
+    <div class="card"><h3>Upbeat, not sad</h3><p>"Late train. New city. Nowhere to sleep yet." read like a sad film. Talk to the viewer: "Let's find you a place!"</p></div>
+    <div class="card"><h3>Readable or it doesn't exist</h3><p>A giant counter cut by the frame looked bold and said nothing. It now sits whole on a dark glass card over the doors.</p></div>
+    <div class="card"><h3>The light is the thread</h3><p>Everything starts cold and turns warm when the window lights up: the grade, the music, the sound.</p></div>
+    <div class="card"><h3>Stills before render</h3><p>Every change was checked on a still strip first; the full render came last.</p></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>Sound, built in code.</h2>
+  <p>Travel folk in G major at 96 BPM: a cold, muted piano under the rain, a nylon guitar enters with the logo, strings and claps bloom when the window lights up, and one single "tling" on the final logo. Every effect is glued to an event on screen: rain from the Flow clip, a key tap per letter, a picker click per word, the light switch, the door creak, a cup clink.</p>
+<pre><button class="copy">Copy</button>Make the sound for this video in Python: an original track (G major, 96 BPM, nylon guitar, soft piano, strings and claps that come in when the window lights up) and one sound effect per event on screen, using the event times from the Remotion component. Duck the music under the voice, measure each key effect against the voice in its window (about -3 dB), mix to -14 LUFS with a -1.5 dBTP limiter, and export the mix with and without music plus the music on its own.</pre>
+</div></section>
+
+<section><div class="wrap">
+  <h2>What to check before you render.</h2>
+  <ul>
+    <li>No text behind a photo or outside the frame, in both formats.</li>
+    <li>The logo appears at the start, in the middle and at the end.</li>
+    <li>Backgrounds change with events; less than half the video on white.</li>
+    <li>The voice covers the whole video, with no long silences between scenes.</li>
+    <li>Hero shots clean at 100%: no grain, scratches or borders.</li>
+  </ul>
+</div></section>
+
+<section><div class="wrap">
+  <h2>From render to post.</h2>
+  <h3>Export at a real bitrate.</h3>
+  <p>1920×1080 and 1080×1350 at 12–16 Mbps. Instagram compresses again, so never 8.</p>
+  <h3>Check the loudness.</h3>
+  <p>−14 LUFS, peak under −1.5 dB. Deliver it with and without music.</p>
+  <h3>A short caption.</h3>
+  <p>Credit the brand you were inspired by, and say how it was made.</p>
+</div></section>
+
+<section><div class="wrap">
+  <h2>Make it yours.</h2>
+  <p>Swap the brand, keep the method: study a reference you love, write the story in three lines, generate only the shots code can't draw, and build the rest as interface. Your brand's color becomes the thread.</p>
+  <span class="tag">Remotion</span><span class="tag">Claude Code</span><span class="tag">Google Flow</span><span class="tag">ElevenLabs</span><span class="tag">Pexels</span><span class="tag">FFmpeg</span>
+</div></section>
+
+<footer><div class="wrap">
+  <h2>Have fun cooking.</h2>
+  <p style="margin:0 auto">The AI Editing Lab · Inspired by Airbnb.</p>
+</div></footer>
+<script>
+document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',()=>{const t=b.parentElement.innerText.replace(/^Copy\n?/,'');navigator.clipboard.writeText(t);b.textContent='Copied';setTimeout(()=>b.textContent='Copy',1500)}));
+</script>
+<!-- volver-lab --><script>(function(){try{var h=location.origin+'/workflows/',r=document.referrer||'';
+if(!(r===h||r===h+'index.html'||r.indexOf(h+'#')===0||r.indexOf(h+'?')===0))return;
+var a=document.createElement('a');a.href='../';a.textContent='← Volver';
+a.onclick=function(e){if(history.length>1){e.preventDefault();history.back();}};
+a.style.cssText='position:fixed;left:max(14px,env(safe-area-inset-left,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:2147483647;background:#141210;color:#F6F0E6;border:2px solid #F6F0E6;font:600 16px system-ui,-apple-system,sans-serif;padding:12px 18px;border-radius:999px;text-decoration:none;box-shadow:0 6px 18px rgba(0,0,0,.35)';
+document.body.appendChild(a);}catch(e){}})();</script>
+</body>
+</html>
